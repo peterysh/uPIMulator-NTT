@@ -3,6 +3,8 @@
 #include <filesystem>
 #include <fstream>
 #include <sstream>
+#include <iostream>
+using namespace std;
 
 namespace upmem_sim::simulator::cpu {
 
@@ -25,6 +27,7 @@ encoder::ByteStream *Thread::load_byte_stream(std::string filename) {
   std::string bin_filepath = bindir_ + "/" + benchmark_ + "." +
                              std::to_string(num_tasklets_) + "/" + filename +
                              ".bin";
+  // cout << bin_filepath << endl;
   if (std::filesystem::exists(bin_filepath)) {
     auto byte_stream = new encoder::ByteStream(bin_filepath);
     return byte_stream;

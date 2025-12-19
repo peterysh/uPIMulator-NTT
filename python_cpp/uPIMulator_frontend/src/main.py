@@ -15,6 +15,7 @@ def compile(benchmark: str, num_tasklets: int) -> None:
 
 def link(benchmark: str, num_dpus: int,num_tasklets: int, data_prep_param: list) -> None:
     linker = Linker(num_tasklets)
+    print("[peterysh] ", PathCollector.asm_path_in_local())
     linker.link(os.path.join(PathCollector.asm_path_in_local(), f"{benchmark}.{num_tasklets}", "main.S"), data_prep_param, num_dpus)
 
 

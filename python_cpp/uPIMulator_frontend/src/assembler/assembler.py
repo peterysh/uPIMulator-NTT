@@ -18,6 +18,7 @@ from assembler.data_prep.trns_data_prep import TRNSDataPrep
 from assembler.data_prep.ts_data_prep import TSDataPrep
 from assembler.data_prep.uni_data_prep import UNIDataPrep
 from assembler.data_prep.va_data_prep import VADataPrep
+from assembler.data_prep.ntt_data_prep import NTTDataPrep
 from encoder.byte import Byte
 from linker_.linker_script import LinkerScript
 from util.path_collector import PathCollector
@@ -338,6 +339,8 @@ class Assembler:
             return UNIDataPrep(num_tasklets, data_prep_param, num_dpus)
         elif benchmark == "VA":
             return VADataPrep(num_tasklets, data_prep_param, num_dpus)
+        elif benchmark == "NTT":
+            return NTTDataPrep(num_tasklets, data_prep_param, num_dpus)
         else:
             raise ValueError
 

@@ -37,9 +37,9 @@ int main() {
 	// Barrier
 	barrier_wait(&my_barrier);
 
-	int32_t n_size = DPU_INPUT_ARGUMENTS.n_size;
+	int32_t n_size = DPU_INPUT_ARGUMENTS.n_size; // 65536
 	int32_t n_size_pad = DPU_INPUT_ARGUMENTS.n_size_pad;
-	uint32_t nr_rows = DPU_INPUT_ARGUMENTS.nr_rows;
+	uint32_t nr_rows = DPU_INPUT_ARGUMENTS.nr_rows; //256
 	uint32_t max_rows = DPU_INPUT_ARGUMENTS.max_rows;
 
 
@@ -89,10 +89,10 @@ int main() {
 
 		cache_C[0] = 0;
 		cache_C[1] = 0;
-		for(unsigned int pos = 0; pos < 2 && i + pos < nr_rows; pos++){
+		for(unsigned int pos = 0; pos < 2 && i + pos < nr_rows; pos++){// 256
 			int n = 0, j;
 			for (n = 0; n < (int32_t) (n_size - (BLOCK_SIZE/sizeof(T))); n += (BLOCK_SIZE / sizeof(T)))
-			{
+			{ // 65536
 
 				mram_read((__mram_ptr void const*) (mram_temp_addr_A), cache_A, BLOCK_SIZE);
 				mram_read((__mram_ptr void const*) (mram_temp_addr_B), cache_B, BLOCK_SIZE);

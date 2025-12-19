@@ -9,7 +9,7 @@
 #include <alloc.h>
 #include <perfcounter.h>
 #include <barrier.h>
-
+#include <stdio.h>
 #include "../support/common.h"
 
 __host dpu_arguments_t DPU_INPUT_ARGUMENTS;
@@ -17,7 +17,7 @@ __host dpu_arguments_t DPU_INPUT_ARGUMENTS;
 // vector_addition: Computes the vector addition of a cached block 
 void __attribute__ ((noinline)) vector_addition(T *bufferB, T *bufferA, unsigned int l_size) {
     for (unsigned int i = 0; i < l_size; i++){
-        bufferB[i] += bufferA[i];
+        bufferB[0] += bufferA[i] * bufferB[i];
     }
 }
 
@@ -52,7 +52,7 @@ int main_kernel1() {
     uint32_t base_tasklet = tasklet_id << BLOCK_SIZE_LOG2;
     uint32_t mram_base_addr_A = (uint32_t)DPU_MRAM_HEAP_POINTER;
     uint32_t mram_base_addr_B = (uint32_t)(DPU_MRAM_HEAP_POINTER + input_size_dpu_bytes_transfer);
-
+    // uint32_t mram_base_addr_C = (uint32_t)(mram_base_addr_B + input_size_dpu_bytes_transfer);
     // Initialize a local cache to store the MRAM block
     T *cache_A = (T *) mem_alloc(BLOCK_SIZE);
     T *cache_B = (T *) mem_alloc(BLOCK_SIZE);
@@ -71,7 +71,7 @@ int main_kernel1() {
 
         // Write cache to current MRAM block
         mram_write(cache_B, (__mram_ptr void*)(mram_base_addr_B + byte_index), l_size_bytes);
-
+        // mram_write(cache_B, (__mram_ptr void*)(mram_base_addr_C + byte_index), l_size_bytes);
     }
 
     return 0;

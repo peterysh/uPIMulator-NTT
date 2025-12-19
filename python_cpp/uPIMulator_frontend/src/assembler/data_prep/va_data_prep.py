@@ -16,6 +16,7 @@ class VADataPrep:
 
         self._num_tasklets: int = num_tasklets
         self._num_dpus: int = num_dpus
+        print("[peterysh] # of dpus: ", self._num_dpus)
 
         # NOTE(bongjoon.hyun@gmail.com): PrIM default buffer size is 2621440
         self._buffer_size: int = data_prep_param[0]  # 1048576
@@ -47,10 +48,10 @@ class VADataPrep:
             self._buffer_b[i] = IntInitializer.value_by_range(0, 2**31)
 
         self._buffer_c: List[int] = list(np.add(self._buffer_a, self._buffer_b))
-
         self._size: List[int] = [self._input_size_dpu_8bytes * elem_size for _ in range(self._num_dpus - 1)]
         self._size.append((input_size_8bytes - (self._input_size_dpu_8bytes * (self._num_dpus - 1))) * elem_size)
-
+        print("[peterysh] size: ", self._size)
+        
         self._transfer_size: List[int] = [self._input_size_dpu_8bytes * elem_size for _ in range(self._num_dpus)]
 
         self._kernel: List[int] = [0 for _ in range(self._num_dpus)]
@@ -90,6 +91,10 @@ class VADataPrep:
         for i in range(self._input_size_dpu_8bytes):
             element_immediate = Immediate(Representation.UNSIGNED, 32, self._buffer_a[start_elem + i])
             bytes_ += element_immediate.to_bytes()
+        
+        # for i in range(self._input_size_dpu_8bytes):
+        #     element_immediate = Immediate(Representation.UNSIGNED, 32, self._buffer_b[start_elem + i])
+        #     bytes_ += element_immediate.to_bytes()
 
         for i in range(self._input_size_dpu_8bytes):
             element_immediate = Immediate(Representation.UNSIGNED, 32, self._buffer_c[start_elem + i])

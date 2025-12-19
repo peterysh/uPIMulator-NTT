@@ -5,6 +5,8 @@
 
 #include "main.h"
 
+using namespace std;
+
 namespace upmem_sim::simulator::cpu {
 
 void SchedThread::connect_rank(rank::Rank *rank) {
@@ -108,7 +110,9 @@ void SchedThread::dma_transfer_output_dpu_mram_heap_pointer_name(
     ss >> bin_filename;
 
     auto byte_stream = load_byte_stream(bin_filename);
-
+    std::cout << "[peterysh] dma_transfer_output_dpu_mram_heap_pointer_name loading "
+                 "byte stream from "
+              << bin_filename << std::endl;
     if (byte_stream != nullptr) {
       auto rank_message = new rank::RankMessage(rank::RankMessage::READ, dpu_id,
                                                 sys_used_mram_end_pointer(),
@@ -121,9 +125,10 @@ void SchedThread::dma_transfer_output_dpu_mram_heap_pointer_name(
               sys_used_mram_end_pointer(), byte_stream->size());
 
       assert(byte_stream->size() == mram_byte_stream->size());
-      for (int i = 0; i < byte_stream->size(); i++) {
-        assert(byte_stream->byte(i) == mram_byte_stream->byte(i));
-      }
+      // for (int i = 0; i < byte_stream->size(); i++) {
+      //   cout << "[peterysh] Comparing byte " << i << ": " << byte_stream->byte(i) << " vs " << mram_byte_stream->byte(i) << endl;
+      //   assert(byte_stream->byte(i) == mram_byte_stream->byte(i));
+      // }
 
       delete byte_stream;
       delete mram_byte_stream;

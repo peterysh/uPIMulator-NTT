@@ -64,7 +64,7 @@ int main(int argc, char **argv) {
   upmem_sim::util::ArgumentParser *argument_parser =
       upmem_sim::init_argument_parser();
   argument_parser->parse(argc, argv);
-
+  std::cout << "[peterysh] build simulator system" << std::endl;
   auto system = new upmem_sim::simulator::System(argument_parser);
   system->init();
   while (not system->is_finished()) {

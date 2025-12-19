@@ -18,7 +18,7 @@ class GEMVDataPrep:
         self._num_dpus: int = num_dpus
 
         self._m_size: int = data_prep_param[0]
-        self._n_size: int = 64
+        self._n_size: int = 65536
 
         self._num_executions: int = 1
 

@@ -29,7 +29,7 @@ class Linker:
 
         executable = Executable(filepath, relocatables)
         Linker._write_bin(executable, num_dpus)
-
+        print("[peterysh]: ", executable.filepath)
         self._analyze_liveness(executable)
         self._assign_labels(executable)
         linker_script.assign_address(executable)
@@ -125,7 +125,7 @@ class Linker:
         dirname = os.path.dirname(filepath)
         if not os.path.exists(dirname):
             os.makedirs(dirname)
-
+        print("[peterysh] linker, _write_bin: ", filepath)
         with open(filepath, "w") as file:
             file.writelines(executable.lines())
 
